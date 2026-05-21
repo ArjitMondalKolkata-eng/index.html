@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arijit DSA Cracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --bg: #f0f4ff;
+  --bg2: #ffffff;
+  --bg3: #e8effe;
+  --card: rgba(255,255,255,0.85);
+  --glass: rgba(255,255,255,0.6);
+  --border: rgba(99,102,241,0.15);
+  --border2: rgba(99,102,241,0.3);
+  --primary: #4f46e5;
+  --primary2: #6366f1;
+  --accent: #06b6d4;
+  --accent2: #0891b2;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text: #0f172a;
+  --text2: #334155;
+  --text3: #64748b;
+  --text4: #94a3b8;
+  --shadow: 0 4px 24px rgba(79,70,229,0.08);
+  --shadow2: 0 8px 40px rgba(79,70,229,0.15);
+  --glow: 0 0 30px rgba(99,102,241,0.2);
+  --radius: 16px;
+  --radius2: 24px;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --display: 'Syne', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+[data-theme="dark"] {
+  --bg: #050b1a;
+  --bg2: #0d1628;
+  --bg3: #111827;
+  --card: rgba(15,23,42,0.9);
+  --glass: rgba(15,23,42,0.7);
+  --border: rgba(99,102,241,0.2);
+  --border2: rgba(99,102,241,0.4);
+  --text: #f1f5f9;
+  --text2: #cbd5e1;
+  --text3: #94a3b8;
+  --text4: #475569;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow2: 0 8px 40px rgba(0,0,0,0.6);
+  --glow: 0 0 30px rgba(99,102,241,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);transition:background 0.3s,color 0.3s;overflow-x:hidden}
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(240,244,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s}
+[data-theme="dark"] #navbar{background:rgba(5,11,26,0.9)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;color:#fff;font-size:16px}
+.nav-logo-text{font-family:var(--display);font-weight:700;font-size:15px;color:var(--text);line-height:1.1}
+.nav-logo-text span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:0.25rem}
+.nav-links a{padding:6px 12px;font-size:13px;font-weight:500;color:var(--text3);text-decoration:none;border-radius:8px;transition:all 0.2s;white-space:nowrap}
+.nav-links a:hover{color:var(--primary);background:rgba(79,70,229,0.08)}
+.nav-links a.active{color:var(--primary);background:rgba(79,70,229,0.1)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-search{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13px;color:var(--text3);cursor:pointer;transition:all 0.2s;width:180px}
+.nav-search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,0.1)}
+.nav-search input{background:none;border:none;outline:none;font-size:13px;color:var(--text);font-family:var(--font);width:100%}
+.nav-search svg{flex-shrink:0;color:var(--text4)}
+.theme-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text3);transition:all 0.2s}
+.theme-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.nav-hamburger{display:none;width:36px;height:36px;background:none;border:1px solid var(--border);border-radius:8px;cursor:pointer;align-items:center;justify-content:center;color:var(--text)}
+@media(max-width:900px){.nav-links,.nav-search{display:none}.nav-hamburger{display:flex}}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 2rem 2rem;position:relative;overflow:hidden}
+#hero-canvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,70,229,0.1);border:1px solid rgba(79,70,229,0.2);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--primary);letter-spacing:0.5px;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-title{font-family:var(--display);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:1.25rem;letter-spacing:-1px}
+.hero-title .highlight{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-size:1.05rem;color:var(--text3);line-height:1.7;margin-bottom:2rem;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{padding:13px 28px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s;font-family:var(--font);display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(79,70,229,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,0.5)}
+.btn-secondary{padding:13px 28px;background:var(--glass);color:var(--text);border:1px solid var(--border2);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s;font-family:var(--font);backdrop-filter:blur(10px)}
+.btn-secondary:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:var(--display);font-size:1.6rem;font-weight:800;color:var(--primary)}
+.hero-stat-label{font-size:12px;color:var(--text4);margin-top:2px}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+#three-container{width:100%;max-width:480px;height:460px;border-radius:var(--radius2);overflow:hidden}
+
+/* PROGRESS SECTION */
+#progress-section{padding:2.5rem 2rem;max-width:1200px;margin:0 auto}
+.progress-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:2rem 2.5rem;backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.progress-title{font-family:var(--display);font-size:1.1rem;font-weight:700}
+.progress-meta{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.progress-meta-item{font-size:13px;color:var(--text3)}
+.progress-meta-item strong{color:var(--primary);font-size:1.2rem;font-family:var(--display);font-weight:700}
+.progress-bar-wrap{background:var(--bg3);border-radius:100px;height:12px;overflow:hidden;position:relative}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:100px;transition:width 1s cubic-bezier(0.4,0,0.2,1);position:relative;min-width:2%}
+.progress-bar-fill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px;background:inherit;border-radius:50%;box-shadow:0 0 10px rgba(79,70,229,0.6);animation:glow 2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(79,70,229,0.6)}50%{box-shadow:0 0 20px rgba(6,182,212,0.8)}}
+.progress-topics-mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+.mini-tag{padding:4px 10px;background:rgba(79,70,229,0.08);border:1px solid rgba(79,70,229,0.15);border-radius:20px;font-size:11px;color:var(--primary);font-weight:500}
+.mini-tag.done{background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.2);color:var(--success)}
+
+/* TOPICS */
+#topics{padding:4rem 2rem;max-width:1280px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(79,70,229,0.08);border:1px solid rgba(79,70,229,0.15);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:1rem}
+.section-title{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-0.5px;margin-bottom:0.75rem}
+.section-subtitle{font-size:1rem;color:var(--text3);max-width:500px;margin:0 auto}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.35s;position:relative;backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.topic-card:hover{transform:translateY(-6px);border-color:var(--primary);box-shadow:var(--shadow2),var(--glow)}
+.topic-card-img{height:120px;position:relative;overflow:hidden}
+.topic-card-img-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;transition:transform 0.5s}
+.topic-card:hover .topic-card-img-bg{transform:scale(1.15)}
+.topic-card-body{padding:1.1rem 1.25rem}
+.topic-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem}
+.topic-card-name{font-family:var(--display);font-weight:700;font-size:1rem}
+.topic-card-count{font-size:12px;color:var(--text4);background:var(--bg3);padding:3px 8px;border-radius:20px}
+.topic-card-desc{font-size:12px;color:var(--text3);margin-bottom:1rem;line-height:1.5}
+.topic-progress-bar{height:4px;background:var(--bg3);border-radius:4px;overflow:hidden;margin-bottom:1rem}
+.topic-progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px;transition:width 1s}
+.topic-card-footer{display:flex;align-items:center;justify-content:space-between}
+.topic-status{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.status-not-started{background:rgba(148,163,184,0.12);color:var(--text4)}
+.status-in-progress{background:rgba(245,158,11,0.1);color:var(--warning)}
+.status-completed{background:rgba(16,185,129,0.1);color:var(--success)}
+.topic-start-btn{padding:7px 16px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:var(--font)}
+.topic-start-btn:hover{transform:scale(1.05)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding:90px 2rem 4rem}
+.page.active{display:block}
+.page-header{max-width:1200px;margin:0 auto 2rem}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--text3);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;margin-bottom:1.5rem;transition:all 0.2s;font-family:var(--font)}
+.back-btn:hover{color:var(--primary);border-color:var(--primary)}
+.topic-page-title{font-family:var(--display);font-size:2rem;font-weight:800;margin-bottom:0.5rem}
+.topic-page-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font-size:13px;color:var(--text3)}
+
+/* Filters */
+.filters-bar{max-width:1200px;margin:0 auto 1.5rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filter-search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 14px}
+.filter-search input{background:none;border:none;outline:none;font-family:var(--font);font-size:13px;color:var(--text);width:100%}
+.filter-btn{padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:12px;font-weight:600;color:var(--text3);cursor:pointer;transition:all 0.2s;font-family:var(--font);white-space:nowrap}
+.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Questions list */
+.questions-list{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all 0.25s;backdrop-filter:blur(10px)}
+.q-card:hover{border-color:var(--primary);box-shadow:var(--shadow),0 0 20px rgba(79,70,229,0.08);transform:translateX(4px)}
+.q-num{width:32px;height:32px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text3);flex-shrink:0;font-family:var(--mono)}
+.q-info{flex:1}
+.q-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.q-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.q-diff{padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.diff-easy{background:rgba(16,185,129,0.1);color:var(--success)}
+.diff-medium{background:rgba(245,158,11,0.1);color:var(--warning)}
+.diff-hard{background:rgba(239,68,68,0.1);color:var(--danger)}
+.q-actions{display:flex;align-items:center;gap:8px}
+.q-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.q-check.checked{background:var(--success);border-color:var(--success);color:#fff}
+.q-bookmark,.q-fav{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:14px;color:var(--text4)}
+.q-bookmark:hover{color:var(--primary);border-color:var(--primary)}
+.q-bookmark.active{color:var(--primary);background:rgba(79,70,229,0.08);border-color:var(--primary)}
+.q-fav:hover{color:var(--danger);border-color:var(--danger)}
+.q-fav.active{color:var(--danger);background:rgba(239,68,68,0.08);border-color:var(--danger)}
+
+/* Question Detail Page */
+.qd-layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media(max-width:900px){.qd-layout{grid-template-columns:1fr}}
+.qd-left,.qd-right{display:flex;flex-direction:column;gap:1.25rem}
+.qd-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.qd-card-title{font-family:var(--display);font-weight:700;font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.qd-card-title .icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qd-body{font-size:13.5px;color:var(--text2);line-height:1.7}
+.qd-example{background:var(--bg3);border-radius:10px;padding:1rem;font-family:var(--mono);font-size:12px;color:var(--text2);margin-top:0.75rem}
+.complexity-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0.5rem}
+.complexity-box{background:var(--bg3);border-radius:10px;padding:0.75rem;text-align:center}
+.complexity-label{font-size:11px;color:var(--text4);margin-bottom:4px}
+.complexity-value{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--primary)}
+
+/* Code tabs */
+.code-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.code-tab{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text3);transition:all 0.2s;font-family:var(--font)}
+.code-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.code-block{background:#0d1117;border-radius:10px;padding:1rem;overflow-x:auto;display:none}
+.code-block.active{display:block}
+.code-block pre{font-family:var(--mono);font-size:12px;color:#e6edf3;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.code-block .kw{color:#ff7b72}
+.code-block .fn{color:#d2a8ff}
+.code-block .str{color:#a5d6ff}
+.code-block .cmt{color:#8b949e}
+.code-block .num{color:#79c0ff}
+.code-block .type{color:#ffa657}
+
+/* Nav btns for questions */
+.qd-nav{display:flex;gap:12px;justify-content:center;margin-top:0.5rem}
+.qd-nav-btn{padding:10px 22px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:var(--font)}
+.qd-nav-prev{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.qd-nav-prev:hover{border-color:var(--primary);color:var(--primary)}
+.qd-nav-next{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none;box-shadow:0 4px 15px rgba(79,70,229,0.3)}
+.qd-nav-next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,70,229,0.4)}
+.complete-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--success),#059669);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all 0.3s;margin-top:0.5rem}
+.complete-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,0.4)}
+.complete-btn.completed{background:linear-gradient(135deg,#6b7280,#4b5563)}
+
+
+
+/* MOTIVATIONAL QUOTES */
+.quotes-section{padding:2rem;max-width:1200px;margin:2rem auto}
+.quote-carousel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:2.5rem;text-align:center;backdrop-filter:blur(20px)}
+.quote-text{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:1rem;line-height:1.5;font-style:italic}
+.quote-author{font-size:13px;color:var(--text4)}
+.quote-dots{display:flex;justify-content:center;gap:6px;margin-top:1.25rem}
+.q-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);cursor:pointer;transition:all 0.2s}
+.q-dot.active{background:var(--primary);width:18px;border-radius:3px}
+
+/* RECENTLY VIEWED */
+.recent-section{padding:0 2rem 2rem;max-width:1200px;margin:0 auto}
+.recent-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.recent-item{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 16px;cursor:pointer;transition:all 0.2s;font-size:13px;font-weight:500;white-space:nowrap}
+.recent-item:hover{border-color:var(--primary);color:var(--primary)}
+
+/* GFG Page */
+.gfg-page{max-width:1200px;margin:0 auto}
+.gfg-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;backdrop-filter:blur(10px)}
+.gfg-step{display:flex;gap:1rem;margin-bottom:1rem}
+.gfg-step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.gfg-step-content{flex:1}
+.gfg-step-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.gfg-step-body{font-size:13px;color:var(--text3);line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem 1.5rem;margin-top:4rem}
+.footer-content{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+@media(max-width:700px){.footer-top{grid-template-columns:1fr 1fr}}
+.footer-brand .footer-logo{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--primary);margin-bottom:0.75rem}
+.footer-brand p{font-size:13px;color:var(--text4);line-height:1.6;max-width:260px}
+.footer-col h4{font-size:12px;font-weight:700;letter-spacing:0.5px;color:var(--text4);margin-bottom:0.75rem;text-transform:uppercase}
+.footer-col a{display:block;font-size:13px;color:var(--text3);text-decoration:none;margin-bottom:6px;transition:color 0.2s}
+.footer-col a:hover{color:var(--primary)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:1rem}
+.footer-bottom p{font-size:12px;color:var(--text4)}
+.footer-creator{font-size:12px;color:var(--text3)}
+.footer-creator span{color:var(--primary);font-weight:600}
+
+/* CONFETTI */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:confettiFall 3s linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* Animations */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.6s,transform 0.6s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:0.1s}
+.stagger-2{transition-delay:0.2s}
+.stagger-3{transition-delay:0.3s}
+.stagger-4{transition-delay:0.4s}
+
+/* MAIN */
+#main-page{display:block}
+.floating-shapes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.shape{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.12;animation:floatShape 8s ease-in-out infinite}
+.shape1{width:400px;height:400px;background:var(--primary);top:-100px;right:-100px;animation-delay:0s}
+.shape2{width:300px;height:300px;background:var(--accent);bottom:100px;left:-80px;animation-delay:3s}
+.shape3{width:200px;height:200px;background:#8b5cf6;top:50%;right:20%;animation-delay:1.5s}
+@keyframes floatShape{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+
+
+
+/* Responsive */
+@media(max-width:768px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .hero-visual{display:none}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .topics-grid{grid-template-columns:1fr 1fr}
+  .qd-layout{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .progress-header{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .topics-grid{grid-template-columns:1fr}
+  body{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('main')">
+    <div class="nav-logo-icon">AD</div>
+    <div class="nav-logo-text">Arijit <span>DSA Cracker</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('main')" class="active" id="nav-home">Home</a>
+    <a href="#topics" onclick="showPage('main');setTimeout(()=>document.getElementById('topics').scrollIntoView({behavior:'smooth'}),100)" id="nav-topics">Topics</a>
+    <a href="#" onclick="showPage('progress')" id="nav-progress">Progress</a>
+    <a href="#" onclick="showPage('gfg')" id="nav-gfg">GFG Solutions</a>
+
+  </div>
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="global-search" type="text" placeholder="Search questions..." oninput="globalSearch(this.value)">
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+      <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<div id="main-page">
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="floating-shapes">
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+      <div class="shape shape3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">🚀 Structured DSA Learning Path</div>
+        <h1 class="hero-title">Master DSA From<br><span class="highlight">Beginner to Advanced</span> 🚀</h1>
+        <p class="hero-subtitle">Practice top DSA problems and crack coding interviews with structured, curated learning paths trusted by thousands.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Start Learning
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">Explore Topics →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num" id="hero-solved">0</div><div class="hero-stat-label">Solved</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">448</div><div class="hero-stat-label">Total Problems</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">15</div><div class="hero-stat-label">Topics</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Languages</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div id="three-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <div id="progress-section">
+    <div class="progress-card fade-in">
+      <div class="progress-header">
+        <div>
+          <div class="progress-title">🎯 Your Learning Journey</div>
+          <div style="font-size:12px;color:var(--text4);margin-top:4px">Keep going! You're doing great.</div>
+        </div>
+        <div class="progress-meta">
+          <div class="progress-meta-item">Solved: <strong id="prog-solved">0</strong> / 448</div>
+          <div class="progress-meta-item">Progress: <strong id="prog-pct">0%</strong></div>
+          <div class="progress-meta-item" id="prog-topic">Topic: <strong>—</strong></div>
+        </div>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
+      <div class="progress-topics-mini" id="prog-tags"></div>
+    </div>
+  </div>
+
+  <!-- RECENTLY VIEWED -->
+  <div class="recent-section fade-in stagger-2" id="recent-section" style="display:none">
+    <h3 style="font-family:var(--display);font-weight:700;margin-bottom:1rem;font-size:1rem">🕑 Recently Viewed</h3>
+    <div class="recent-list" id="recent-list"></div>
+  </div>
+
+  <!-- TOPICS -->
+  <section id="topics">
+    <div class="section-header fade-in">
+      <div class="section-badge">📚 All Topics</div>
+      <h2 class="section-title">Choose Your Topic</h2>
+      <p class="section-subtitle">Master each data structure and algorithm with curated problems</p>
+    </div>
+    <div class="topics-grid" id="topics-grid"></div>
+  </section>
+
+  <!-- QUOTES -->
+  <div class="quotes-section fade-in">
+    <div class="quote-carousel">
+      <div class="quote-text" id="quote-text">"The only way to learn a new programming language is by writing programs in it."</div>
+      <div class="quote-author" id="quote-author">— Dennis Ritchie</div>
+      <div class="quote-dots" id="quote-dots"></div>
+    </div>
+  </div>
+
+</div><!-- end main-page -->
+
+<!-- TOPIC PAGE -->
+<div id="topic-page" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('main')">← Back to Topics</button>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.25rem" id="tp-emoji"></div>
+        <h1 class="topic-page-title" id="tp-title">Topic</h1>
+        <div class="topic-page-meta">
+          <span id="tp-count">0 Questions</span>
+          <span id="tp-solved-count">0 Solved</span>
+          <span id="tp-pct">0% Complete</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text4);margin-bottom:4px">Topic Progress</div>
+        <div style="width:160px;height:6px;background:var(--bg3);border-radius:4px;overflow:hidden">
+          <div id="tp-bar" style="height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px;transition:width 0.8s;width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="filters-bar">
+    <div class="filter-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" color="var(--text4)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search questions..." oninput="filterQuestions(this.value)" id="q-search">
+    </div>
+    <button class="filter-btn active" onclick="setDiffFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setDiffFilter('Easy',this)">Easy</button>
+    <button class="filter-btn" onclick="setDiffFilter('Medium',this)">Medium</button>
+    <button class="filter-btn" onclick="setDiffFilter('Hard',this)">Hard</button>
+    <button class="filter-btn" onclick="setDiffFilter('completed',this)">✓ Completed</button>
+  </div>
+  <div class="questions-list" id="questions-list"></div>
+</div>
+
+<!-- QUESTION DETAIL PAGE -->
+<div id="question-page" class="page">
+  <div style="max-width:1200px;margin:0 auto 1.5rem">
+    <button class="back-btn" onclick="goBackToTopic()">← Back to Topic</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem">
+          <span id="qd-num" style="font-family:var(--mono);font-size:12px;color:var(--text4)">Q#1</span>
+          <span id="qd-diff" class="q-diff">Easy</span>
+          <span id="qd-topic-tag" style="font-size:11px;color:var(--primary);background:rgba(79,70,229,0.08);padding:2px 8px;border-radius:20px"></span>
+        </div>
+        <h1 id="qd-title" style="font-family:var(--display);font-size:1.5rem;font-weight:800"></h1>
+      </div>
+      <button id="qd-complete-btn" class="complete-btn" style="max-width:200px" onclick="toggleComplete()">Mark as Completed ✓</button>
+    </div>
+  </div>
+  <div class="qd-layout">
+    <div class="qd-left">
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(79,70,229,0.1)">📋</span>Problem Statement</div>
+        <div class="qd-body" id="qd-problem"></div>
+      </div>
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(6,182,212,0.1)">💡</span>Example</div>
+        <div class="qd-example" id="qd-example"></div>
+        <div style="margin-top:0.75rem;font-size:13px;color:var(--text3)" id="qd-explanation"></div>
+      </div>
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(245,158,11,0.1)">⚡</span>Complexity</div>
+        <div class="complexity-grid">
+          <div class="complexity-box">
+            <div class="complexity-label">Time Complexity</div>
+            <div class="complexity-value" id="qd-time">O(n)</div>
+          </div>
+          <div class="complexity-box">
+            <div class="complexity-label">Space Complexity</div>
+            <div class="complexity-value" id="qd-space">O(1)</div>
+          </div>
+        </div>
+      </div>
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(16,185,129,0.1)">🎯</span>Visual Explanation</div>
+        <div id="qd-visual" style="background:var(--bg3);border-radius:10px;padding:1rem;font-size:13px;color:var(--text3);font-family:var(--mono);line-height:1.8"></div>
+      </div>
+    </div>
+    <div class="qd-right">
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(139,92,246,0.1)">🔍</span>Brute Force Approach</div>
+        <div class="qd-body" id="qd-brute"></div>
+      </div>
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(16,185,129,0.1)">🚀</span>Optimized Approach</div>
+        <div class="qd-body" id="qd-optimized"></div>
+      </div>
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(239,68,68,0.1)">💻</span>Code Solutions</div>
+        <div class="code-tabs">
+          <button class="code-tab active" onclick="switchCodeTab('java',this)">Java</button>
+          <button class="code-tab" onclick="switchCodeTab('cpp',this)">C++</button>
+          <button class="code-tab" onclick="switchCodeTab('python',this)">Python</button>
+          <button class="code-tab" onclick="switchCodeTab('c',this)">C</button>
+        </div>
+        <div id="code-java" class="code-block active"><pre id="code-java-content"></pre></div>
+        <div id="code-cpp" class="code-block"><pre id="code-cpp-content"></pre></div>
+        <div id="code-python" class="code-block"><pre id="code-python-content"></pre></div>
+        <div id="code-c" class="code-block"><pre id="code-c-content"></pre></div>
+        <button style="width:100%;padding:8px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text3);cursor:pointer;font-family:var(--font);margin-top:8px" onclick="copyCode()">📋 Copy Code</button>
+      </div>
+      <div class="qd-card">
+        <div class="qd-card-title"><span class="icon" style="background:rgba(6,182,212,0.1)">📊</span>GFG Solution</div>
+        <div id="qd-gfg-content" class="qd-body"></div>
+        <button class="btn-primary" style="margin-top:1rem;padding:9px 18px;font-size:13px;width:100%;justify-content:center" onclick="showGFGForQuestion()">View Full GFG Solution →</button>
+      </div>
+      <div class="qd-nav">
+        <button class="qd-nav-btn qd-nav-prev" onclick="navigateQuestion(-1)">← Previous</button>
+        <button class="qd-nav-btn qd-nav-next" onclick="navigateQuestion(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS PAGE -->
+<div id="progress-page" class="page">
+  <div style="max-width:1000px;margin:0 auto">
+    <button class="back-btn" onclick="showPage('main')">← Back to Home</button>
+    <h1 style="font-family:var(--display);font-weight:800;font-size:2rem;margin-bottom:2rem">📊 Your Progress Dashboard</h1>
+    <div id="progress-dashboard"></div>
+  </div>
+</div>
+
+<!-- GFG PAGE -->
+<div id="gfg-page" class="page">
+  <div class="gfg-page">
+    <button class="back-btn" onclick="showPage('main')">← Back to Home</button>
+    <h1 style="font-family:var(--display);font-weight:800;font-size:2rem;margin-bottom:0.5rem">🌿 GFG Solutions Hub</h1>
+    <p style="color:var(--text3);margin-bottom:2rem;font-size:14px">GeeksForGeeks style explanations for all DSA problems</p>
+    <div id="gfg-list"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="main-footer">
+  <div class="footer-content">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Arijit DSA Cracker</div>
+        <p>The ultimate platform for mastering Data Structures & Algorithms. Crack your coding interviews with confidence.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#" onclick="showPage('main')">Home</a>
+        <a href="#" onclick="showPage('main');setTimeout(()=>document.getElementById('topics').scrollIntoView({behavior:'smooth'}),100)">Topics</a>
+        <a href="#" onclick="showPage('progress')">Progress</a>
+        <a href="#" onclick="showPage('gfg')">GFG Solutions</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Arrays</a>
+        <a href="#">Dynamic Programming</a>
+        <a href="#">Graphs</a>
+        <a href="#">Trees</a>
+      </div>
+      <div class="footer-col">
+        <h4>More</h4>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Arijit DSA Cracker. All rights reserved.</p>
+      <p class="footer-creator">Crafted with ❤️ by <span>Arijit</span></p>
+    </div>
+  </div>
+</footer>
+
+<div id="confetti-container" class="confetti-container"></div>
+
+<script>
+// ========================
+// DATA
+// ========================
+const TOPICS = [
+  {id:'array',name:'Array',emoji:'📦',count:36,color:'#4f46e5',desc:'Foundation of DSA — master array manipulation and algorithms',
+   questions:['Reverse the array','Find the maximum and minimum element in an array','Find the "Kth" max and min element of an array','Sort array of 0s, 1s and 2s','Move all the negative elements to one side','Find the Union and Intersection of two sorted arrays','Cyclically rotate an array by one','Largest sum contiguous Subarray (Kadane\'s)','Minimise the maximum difference between heights','Minimum no. of Jumps to reach end of an array','Find duplicate in an array of N+1 Integers','Merge 2 sorted arrays without extra space','Kadane\'s Algorithm','Merge Intervals','Next Permutation','Count Inversion','Best time to buy and Sell stock','Find all pairs whose sum equals given number','Find common elements in 3 sorted arrays','Rearrange array in alternating positive and negative','Find if any subarray has sum equal to 0','Find factorial of a large number','Find maximum product subarray','Find longest consecutive subsequence','Find elements that appear more than n/k times','Maximum profit by buying and selling share atmost twice','Find whether an array is subset of another','Find the triplet that sum to a given value','Trapping Rain water problem','Chocolate Distribution problem','Smallest Subarray with sum greater than given value','Three way partitioning of an array','Minimum swaps to bring elements ≤ K together','Minimum operations to make array palindrome','Median of 2 sorted arrays of equal size','Median of 2 sorted arrays of different size']},
+  {id:'matrix',name:'Matrix',emoji:'🔢',count:10,color:'#06b6d4',desc:'2D array problems — traversals, search and transformations',
+   questions:['Spiral traversal on a Matrix','Search an element in a matrix','Find median in a row wise sorted matrix','Find row with maximum number of 1\'s','Print elements in sorted order using row-column sorted matrix','Maximum size rectangle','Find a specific pair in matrix','Rotate matrix by 90 degrees','Kth smallest element in a row-column sorted matrix','Common elements in all rows of a given matrix']},
+  {id:'string',name:'String',emoji:'🔤',count:43,color:'#8b5cf6',desc:'String manipulation, pattern matching, and classic problems',
+   questions:['Reverse a String','Check whether a String is Palindrome or not','Find Duplicate characters in a string','Why strings are immutable in Java?','Check whether one string is a rotation of another','Check whether a string is a valid shuffle of two strings','Count and Say problem','Find the longest Palindrome in a string','Find Longest Recurring Subsequence in String','Print all Subsequences of a string','Print all permutations of the given string','Split Binary string into two substrings with equal 0s and 1s','Word Wrap Problem','Edit Distance','Find next greater number with same set of digits','Balanced Parenthesis problem','Word break Problem','Rabin Karp Algorithm','KMP Algorithm','Convert Sentence into mobile numeric keypad sequence','Minimum bracket reversals for balanced expression','Count All Palindromic Subsequences','Count occurrences of given string in 2D character array','Search a Word in a 2D Grid','Boyer Moore Algorithm for Pattern Searching','Converting Roman Numerals to Decimal','Longest Common Prefix','Number of flips to make binary string alternate','Find the first repeated word in string','Minimum swaps for bracket balancing','Find the longest common subsequence','Generate all valid IP addresses from string','Find smallest window with all characters of string','Rearrange characters so no two adjacent are same','Minimum characters to make string palindrome','Print all anagrams together','Find smallest window containing all characters of another string','Recursively remove all adjacent duplicates','String matching with wildcard characters','Find Number of customers who could not get a computer','Transform One String to Another using minimum operations','Check if two strings are isomorphic','Recursively print all sentences from word lists']},
+  {id:'searching',name:'Search & Sort',emoji:'🔍',count:36,color:'#f59e0b',desc:'Binary search, sorting algorithms and optimization techniques',
+   questions:['Find first and last positions of an element in a sorted array','Find a Fixed Point in a given array','Search in a rotated sorted array','Square root of an integer','Maximum and minimum of array using min comparisons','Optimum location of point to minimize total distance','Find the repeating and the missing','Find majority element','Searching in array where adjacent differ by at most k','Find a pair with a given difference','Find four elements that sum to a given value','Maximum sum such that no 2 elements are adjacent','Count triplet with sum smaller than given value','Merge 2 sorted arrays','Print all subarrays with 0 sum','Product array Puzzle','Sort array according to count of set bits','Minimum swaps required to sort the array','Bishu and Soldiers','Rasta and Kheshtak','Kth smallest number again','Find pivot element in a sorted array','K-th Element of Two Sorted Arrays','Aggressive cows','Book Allocation Problem','EKOSPOJ','Job Scheduling Algorithm','Missing Number in AP','Smallest number with at least n trailing zeroes in factorial','Painters Partition Problem','ROTI-Prata SPOJ','DoubleHelix SPOJ','Subset Sums','Find the inversion count','Implement Merge-sort in-place','Partitioning and Sorting Arrays with Many Repeated Entries']},
+  {id:'linkedlist',name:'Linked List',emoji:'🔗',count:36,color:'#10b981',desc:'Linked list operations, reversals and advanced techniques',
+   questions:['Reverse the Linked List (Iterative and recursive)','Reverse a Linked List in group of Given Size','Detect loop in a linked list','Delete loop in a linked list','Find the starting point of the loop','Remove Duplicates in a sorted Linked List','Remove Duplicates in an Un-sorted Linked List','Move the last element to Front in a Linked List','Add 1 to a number represented as a Linked List','Add two numbers represented by linked lists','Intersection of two Sorted Linked Lists','Intersection Point of two Linked Lists','Merge Sort For Linked lists','Quicksort for Linked Lists','Find the middle Element of a linked list','Check if a linked list is a circular linked list','Split a Circular linked list into two halves','Check whether Singly Linked list is a palindrome','Deletion from a Circular Linked List','Reverse a Doubly Linked list','Find pairs with a given sum in a DLL','Count triplets in a sorted DLL with given sum','Sort a k-sorted Doubly Linked list','Rotate Doubly Linked list by N nodes','Rotate a Doubly Linked list in group of Given Size','Can we reverse a linked list in less than O(n)?','Why Quicksort is preferred for Arrays vs Merge Sort for LinkedLists?','Flatten a Linked List','Sort a LL of 0s, 1s and 2s','Clone a linked list with next and random pointer','Merge K sorted Linked lists','Multiply 2 numbers represented by LL','Delete nodes which have a greater value on right side','Segregate even and odd nodes in a Linked List','Find nth node from the end of a Linked List','Find the first non-repeating character from a stream']},
+  {id:'btree',name:'Binary Trees',emoji:'🌳',count:35,color:'#22c55e',desc:'Tree traversals, properties and advanced tree problems',
+   questions:['Level order traversal','Reverse Level Order traversal','Height of a tree','Diameter of a tree','Mirror of a tree','Inorder Traversal (recursive and Iteration)','Preorder Traversal (recursive and Iteration)','Postorder Traversal (recursive and Iteration)','Left View of a tree','Right View of Tree','Top View of a tree','Bottom View of a tree','Zig-Zag traversal of a binary tree','Check if a tree is balanced or not','Diagonal Traversal of a Binary tree','Boundary traversal of a Binary tree','Construct Binary Tree from String with Bracket Representation','Convert Binary tree into Doubly Linked List','Convert Binary tree into Sum tree','Construct Binary tree from Inorder and preorder traversal','Find minimum swaps to convert Binary tree into BST','Check if Binary tree is Sum tree or not','Check if all leaf nodes are at same level','Check if Binary Tree contains duplicate subtrees of size 2+','Check if 2 trees are mirror or not','Sum of Nodes on Longest path from root to leaf node','Check if given graph is tree or not','Find Largest subtree sum in a tree','Maximum Sum of nodes such that no two are adjacent','Print all K Sum paths in a Binary tree','Find LCA in a Binary tree','Find distance between 2 nodes in a Binary tree','Kth Ancestor of node in a Binary tree','Find all Duplicate subtrees in a Binary tree','Tree Isomorphism Problem']},
+  {id:'bst',name:'BST',emoji:'🌲',count:22,color:'#84cc16',desc:'Binary Search Tree operations and optimizations',
+   questions:['Find a value in a BST','Deletion of a node in a BST','Find min and max value in a BST','Find inorder successor and inorder predecessor in a BST','Check if a tree is a BST or not','Populate Inorder successor of all nodes','Find LCA of 2 nodes in a BST','Construct BST from preorder traversal','Convert Binary tree into BST','Convert a normal BST into a Balanced BST','Merge two BST','Find Kth largest element in a BST','Find Kth smallest element in a BST','Count pairs from 2 BSTs with sum equal to X','Find the median of BST in O(n) time and O(1) space','Count BST nodes that lie in a given range','Replace every element with the least greater element on its right','Given n appointments find conflicting appointments','Check if preorder is valid or not','Check whether BST contains Dead end','Largest BST in a Binary Tree','Flatten BST to sorted list']},
+  {id:'greedy',name:'Greedy',emoji:'💰',count:35,color:'#eab308',desc:'Greedy algorithms for optimization problems',
+   questions:['Activity Selection Problem','Job Sequencing Problem','Huffman Coding','Water Connection Problem','Fractional Knapsack Problem','Greedy Algorithm to find Minimum number of Coins','Maximum trains for which stoppage can be provided','Minimum Platforms Problem','Buy Maximum Stocks if i stocks can be bought on i-th day','Find minimum and maximum amount to buy all N candies','Minimize Cash Flow among friends','Minimum Cost to cut a board into squares','Check if it is possible to survive on Island','Find maximum meetings in one room','Maximum product subset of an array','Maximize array sum after K negations','Maximize the sum of arr[i]*i','Maximum sum of absolute difference of an array','Maximize sum of consecutive differences in a circular array','Minimum sum of absolute difference of pairs of two arrays','Shortest Job First CPU Scheduling','Least Recently Used Page Replacement algorithm','Smallest subset with sum greater than all other elements','Chocolate Distribution Problem','DEFKIN — Defense of a Kingdom','DIEHARD — DIE HARD','GERGOVIA — Wine trading in Gergovia','Picking Up Chicks','CHOCOLA — Chocolate','ARRANGE — Arranging Amplifiers','K Centers Problem','Minimum Cost of ropes','Find smallest number with given number of digits and digit sum','Rearrange characters so no two adjacent are same','Find maximum sum possible equal sum of three stacks']},
+  {id:'backtracking',name:'BackTracking',emoji:'🔙',count:19,color:'#f97316',desc:'Backtracking and recursive problem-solving techniques',
+   questions:['Rat in a maze Problem','Printing all solutions in N-Queen Problem','Word Break Problem using Backtracking','Remove Invalid Parentheses','Sudoku Solver','m Coloring Problem','Print all palindromic partitions of a string','Subset Sum Problem','The Knight\'s tour problem','Tug of War','Find shortest safe route in a path with landmines','Combinational Sum','Find Maximum number possible by doing at-most K swaps','Print all permutations of a string','Find if there is a path of more than k length from a source','Longest Possible Route in a Matrix with Hurdles','Print all possible paths from top left to bottom right of mXn matrix','Partition of a set into K subsets with equal sum','Find the K-th Permutation Sequence of first N natural numbers']},
+  {id:'stackqueue',name:'Stacks & Queues',emoji:'📚',count:38,color:'#ec4899',desc:'Stack and queue data structures with classic applications',
+   questions:['Implement Stack from Scratch','Implement Queue from Scratch','Implement 2 stacks in an array','Find the middle element of a stack','Implement "N" stacks in an Array','Check the expression has valid or Balanced parentheses','Reverse a String using Stack','Design a Stack that supports getMin() in O(1) time and O(1) extra space','Find the next greater element','The celebrity problem','Arithmetic Expression evaluation','Evaluation of Postfix expression','Implement a method to insert an element at its bottom','Reverse a stack using recursion','Sort a Stack using recursion','Merge Overlapping Intervals','Largest rectangular area in histogram','Length of the Longest Valid Substring','Expression contains redundant bracket or not','Implement Stack using Queue','Implement Stack using Deque','Stack permutation (check if an array is stack permutation of other)','Implement Queue using Stack','Implement n queue in an array','Implement a Circular queue','LRU Cache Implementaion','Reverse a Queue using recursion','Reverse the first K elements of a queue','Interleave the first half of the queue with second half','Find the first circular tour that visits all Petrol Pumps','Minimum time required to rot all oranges','An Interesting Method to Generate Binary Numbers from 1 to n','First non-repeating character in a stream','Check whether a given graph is Bipartite or not','Find if there is a path between two vertices in a directed graph','Height of a generic tree from parent array','Maximum of all subarrays of size k','Prefix to Infix Conversion']},
+  {id:'heap',name:'Heap',emoji:'⛰️',count:18,color:'#ef4444',desc:'Heap data structure and priority queue problems',
+   questions:['Implement a Maxheap/Minheap using arrays','Sort an Array using heap (Heapsort)','Maximum of all subarrays of size k','Running Median from a Stream of Integers','Implement Merge-K Sorted Linked Lists','The Celebrity Problem','Find Median from Data Stream','K-th Largest Sum Subarray','Maximize profit by buying and selling a share at-most k times','Given a binary tree print all nodes a distance k from a leaf node','Minimum Cost of ropes','Convert BST to Min Heap','Check if a given Binary Tree is Heap','Merge two binary Max Heaps','K-th largest element in a stream','Maximum difference between two subsets of m elements','Connect n ropes with minimum cost','Kth smallest element in a 2D array']},
+  {id:'graph',name:'Graph',emoji:'🕸️',count:44,color:'#6366f1',desc:'Graph algorithms — BFS, DFS, shortest paths and more',
+   questions:['Create a Graph, print it','Implement BFS algorithm','Implement DFS Algo','Detect Cycle in Directed Graph using BFS/DFS Algo','Detect Cycle in UnDirected Graph using BFS/DFS Algo','Search in a Maze','Minimum Step by Knight','flood fill algo','Clone a graph','Making wired Connections','Word Ladder','Dijkstra algo','Implement Topological Sort','Minimum time taken by each job to be completed given by the Directed Acyclic Graph','Find whether it is possible to finish all tasks or not','Find the number of islands','Given a sorted Dictionary of an Alien Language, find order of characters','Implement Krusal\'s Algorithm','Implement Prim\'s Algorithm','Total number of Spanning tree in a graph','Implement Bellman Ford Algorithm','Implement Floyd warshall Algorithm','Travelling Salesman Problem','Graph Coloring Problem','Snake and Ladder Problem','Find bridge in a graph','Count Strongly connected Components (Kosaraju Algo)','Check whether a graph is Bipartite or Not','Detect Negative cycle in a graph','Longest path in a Directed Acyclic Graph','Journey to the Moon','Cheapest Flights Within K Stops','Oliver and the Game','Water Jug problem using BFS','Find if there is a path of more than k length','M-Coloring Problem','Minimum edges to reverse to make path from source to destination','Paths to travel each nodes using each edge','Find a Mother Vertex in a Graph','Transitive closure of a Graph','Find number of closed islands in given Matrix','Print the lexicographically smallest BFS of the graph','Find if the given array of strings can be chained to form a circle or not','The Celebrity Problem']},
+  {id:'trie',name:'Trie',emoji:'🌐',count:6,color:'#14b8a6',desc:'Trie data structure for efficient string operations',
+   questions:['Construct a trie from scratch','Find shortest unique prefix for every word in a given list','Word Break Problem (Trie solution)','Given a sequence of words print all anagrams together','Implement a Phone Directory','Print unique rows in a given boolean matrix']},
+  {id:'dp',name:'Dynamic Programming',emoji:'⚡',count:60,color:'#a855f7',desc:'Master DP — the most asked topic in coding interviews',
+   questions:['Coin Change Problem','Knapsack Problem','Binomial Coefficient Problem','Permutation Coefficient Problem','Program for nth Catalan Number','Matrix Chain Multiplication','Edit Distance','Subset Sum Problem','Friends Pairing Problem','Gold Mine Problem','Assembly Line Scheduling Problem','Painting the Fence problem','Maximize The Cut Segments','Longest Common Subsequence','Longest Repeated Subsequence','Longest Increasing Subsequence','Space Optimized Solution of LCS','LCS of three strings','Maximum Sum Increasing Subsequence','Count all subsequences having product less than K','Longest subsequence such that difference between adjacent is one','Maximum subsequence sum such that no three are consecutive','Egg Dropping Problem','Maximum Length Chain of Pairs','Maximum size square sub-matrix with all 1s','Maximum sum of pairs with specific difference','Min Cost Path Problem','Maximum difference of zeros and ones in binary string','Minimum number of jumps to reach end','Minimum cost to fill given weight in a bag','Minimum removals from array to make max-min <= K','Longest Common Substring','Count number of ways to reach a given score in a game','Count Balanced Binary Trees of Height h','Largest Sum Contiguous Subarray','Smallest sum contiguous subarray','Unbounded Knapsack (Repetition of items allowed)','Word Break Problem','Largest Independent Set Problem','Partition problem','Longest Palindromic Subsequence','Count All Palindromic Subsequences in a given String','Longest Palindromic Substring','Longest alternating subsequence','Weighted Job Scheduling','Coin game winner where every player has three choices','Count Derangements','Maximum profit by buying and selling a share at most twice','Optimal Strategy for a Game','Optimal Binary Search Tree','Palindrome Partitioning Problem','Word Wrap Problem','Mobile Numeric Keypad Problem','Boolean Parenthesization Problem','Largest rectangular sub-matrix whose sum is 0','Largest area rectangular sub-matrix with equal 1s and 0s','Maximum sum rectangle in a 2D matrix','Maximum profit by buying and selling a share at most k times','Find if a string is interleaved of two other strings','Maximum Length of Pair Chain']},
+  {id:'bitmanip',name:'Bit Manipulation',emoji:'🔮',count:10,color:'#06b6d4',desc:'Bit manipulation tricks and bitwise operation problems',
+   questions:['Count set bits in an integer','Find the two non-repeating elements in an array of repeating elements','Count number of bits to be flipped to convert A to B','Count total set bits in all numbers from 1 to n','Find whether a number is power of two','Find position of the only set bit','Copy set bits in a range','Divide two integers without using multiplication division and mod operator','Calculate square of a number without using * / and pow()','Power Set']}
+];
+
+const DIFFICULTIES = ['Easy','Medium','Hard'];
+const getDiff = (idx) => DIFFICULTIES[idx % 3];
+
+const QUOTES = [
+  {text:'"The only way to learn a new programming language is by writing programs in it."',author:'Dennis Ritchie'},
+  {text:'"Programs must be written for people to read, and only incidentally for machines to execute."',author:'Harold Abelson'},
+  {text:'"First, solve the problem. Then, write the code."',author:'John Johnson'},
+  {text:'"Code is like humor. When you have to explain it, it\'s bad."',author:'Cory House'},
+  {text:'"The best error message is the one that never shows up."',author:'Thomas Fuchs'},
+  {text:'"Any fool can write code that a computer can understand. Good programmers write code that humans can understand."',author:'Martin Fowler'}
+];
+
+// State
+let state = {
+  solved: {},
+  bookmarks: {},
+  favorites: {},
+  recentlyViewed: [],
+  currentTopic: null,
+  currentQuestionIdx: null,
+  diffFilter: 'all',
+  theme: 'light'
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('dsa_state');
+    if (s) state = {...state, ...JSON.parse(s)};
+  } catch(e){}
+}
+
+function saveState() {
+  try { localStorage.setItem('dsa_state', JSON.stringify(state)); } catch(e){}
+}
+
+// ========================
+// INIT THREE.JS
+// ========================
+function initThree() {
+  const container = document.getElementById('three-container');
+  if (!container || typeof THREE === 'undefined') return;
+  const w = container.clientWidth, h = container.clientHeight;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, w/h, 0.1, 100);
+  camera.position.set(0, 0, 8);
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  container.appendChild(renderer.domElement);
+
+  // Lights
+  const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(ambient);
+  const dirLight = new THREE.DirectionalLight(0x4f46e5, 1.5);
+  dirLight.position.set(5, 5, 5);
+  scene.add(dirLight);
+  const pointLight = new THREE.PointLight(0x06b6d4, 2, 20);
+  pointLight.position.set(-3, 3, 3);
+  scene.add(pointLight);
+
+  // Robot body
+  const group = new THREE.Group();
+  const mat = new THREE.MeshPhongMaterial({color:0x4f46e5, shininess:100});
+  const matCyan = new THREE.MeshPhongMaterial({color:0x06b6d4, shininess:100});
+  const matLight = new THREE.MeshPhongMaterial({color:0xe0e7ff, shininess:50});
+
+  // Body
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.6,2,1),mat);
+  group.add(body);
+
+  // Head
+  const head = new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,1),matLight);
+  head.position.set(0,1.6,0);
+  group.add(head);
+
+  // Eyes
+  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.15,16,16), new THREE.MeshPhongMaterial({color:0x06b6d4,emissive:0x06b6d4,emissiveIntensity:0.5}));
+  eyeL.position.set(-0.3,1.7,0.51);
+  group.add(eyeL);
+  const eyeR = eyeL.clone(); eyeR.position.set(0.3,1.7,0.51);
+  group.add(eyeR);
+
+  // Mouth
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.4,0.08,0.1), new THREE.MeshPhongMaterial({color:0x4f46e5}));
+  mouth.position.set(0,1.3,0.51);
+  group.add(mouth);
+
+  // Antenna
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.5,8),matCyan);
+  ant.position.set(0,2.3,0);
+  group.add(ant);
+  const antTip = new THREE.Mesh(new THREE.SphereGeometry(0.1,16,16), new THREE.MeshPhongMaterial({color:0xfbbf24,emissive:0xfbbf24,emissiveIntensity:0.8}));
+  antTip.position.set(0,2.6,0);
+  group.add(antTip);
+
+  // Arms
+  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.35,1.4,0.35),mat);
+  armL.position.set(-1.0,0.1,0);
+  armL.rotation.z = 0.3;
+  group.add(armL);
+  const armR = armL.clone(); armR.position.set(1.0,0.1,0); armR.rotation.z=-0.3;
+  group.add(armR);
+
+  // Legs
+  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.5,1.2,0.5),matCyan);
+  legL.position.set(-0.45,-1.6,0);
+  group.add(legL);
+  const legR = legL.clone(); legR.position.set(0.45,-1.6,0);
+  group.add(legR);
+
+  // Screen on body
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1,0.8), new THREE.MeshPhongMaterial({color:0x1e1b4b,emissive:0x312e81,emissiveIntensity:0.5}));
+  screen.position.set(0,0.2,0.51);
+  group.add(screen);
+
+  scene.add(group);
+
+  // Floating DSA symbols (geometries)
+  const symbols = [];
+  const geoms = [
+    new THREE.BoxGeometry(0.5,0.5,0.5),
+    new THREE.OctahedronGeometry(0.35),
+    new THREE.TetrahedronGeometry(0.4),
+    new THREE.SphereGeometry(0.28,8,8),
+    new THREE.ConeGeometry(0.3,0.6,6),
+    new THREE.TorusGeometry(0.28,0.1,8,16),
+  ];
+  const colors = [0x4f46e5,0x06b6d4,0x8b5cf6,0x10b981,0xf59e0b,0xec4899];
+  for(let i=0;i<12;i++){
+    const g = geoms[i%geoms.length];
+    const m = new THREE.MeshPhongMaterial({color:colors[i%colors.length],transparent:true,opacity:0.7,shininess:100});
+    const mesh = new THREE.Mesh(g,m);
+    const r = 4.5, angle = (i/12)*Math.PI*2;
+    mesh.position.set(Math.cos(angle)*r, (Math.random()-0.5)*4, Math.sin(angle)*r-2);
+    mesh.userData = {speed:0.005+Math.random()*0.01, offset:Math.random()*Math.PI*2, orbitR:r, angle};
+    symbols.push(mesh);
+    scene.add(mesh);
+  }
+
+  // Particles
+  const partGeo = new THREE.BufferGeometry();
+  const partCount = 120;
+  const pos = new Float32Array(partCount*3);
+  for(let i=0;i<partCount*3;i++) pos[i]=(Math.random()-0.5)*20;
+  partGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const partMat = new THREE.PointsMaterial({color:0x4f46e5,size:0.08,transparent:true,opacity:0.6});
+  scene.add(new THREE.Points(partGeo,partMat));
+
+  let t = 0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t += 0.01;
+    group.rotation.y = Math.sin(t*0.4)*0.3;
+    group.position.y = Math.sin(t*0.6)*0.15;
+    antTip.material.emissiveIntensity = 0.6+Math.sin(t*3)*0.4;
+    eyeL.material.emissiveIntensity = 0.4+Math.sin(t*2)*0.3;
+    eyeR.material.emissiveIntensity = 0.4+Math.sin(t*2+0.5)*0.3;
+    symbols.forEach(s=>{
+      s.userData.angle += s.userData.speed;
+      s.position.x = Math.cos(s.userData.angle)*s.userData.orbitR;
+      s.position.z = Math.sin(s.userData.angle)*s.userData.orbitR-2;
+      s.position.y += Math.sin(t+s.userData.offset)*0.008;
+      s.rotation.x += 0.01; s.rotation.y += 0.015;
+    });
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    const w2=container.clientWidth,h2=container.clientHeight;
+    camera.aspect=w2/h2; camera.updateProjectionMatrix();
+    renderer.setSize(w2,h2);
+  });
+}
+
+// ========================
+// PAGE MANAGEMENT
+// ========================
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('main-page').style.display = 'none';
+  document.getElementById('main-footer').style.display = 'none';
+  ['home','topics','progress','gfg'].forEach(n=>{
+    const el = document.getElementById('nav-'+n);
+    if(el) el.classList.remove('active');
+  });
+  if(page==='main'){
+    document.getElementById('main-page').style.display='block';
+    document.getElementById('main-footer').style.display='block';
+    document.getElementById('nav-home').classList.add('active');
+    updateProgress();
+  } else {
+    document.getElementById(page+'-page').classList.add('active');
+    const navEl = document.getElementById('nav-'+page);
+    if(navEl) navEl.classList.add('active');
+    if(page==='progress') renderProgressPage();
+    if(page==='gfg') renderGFGPage();
+  }
+  window.scrollTo(0,0);
+}
+
+// ========================
+// TOPICS GRID
+// ========================
+function renderTopics() {
+  const grid = document.getElementById('topics-grid');
+  grid.innerHTML = '';
+  TOPICS.forEach((topic, ti) => {
+    const solved = countSolved(topic.id);
+    const pct = Math.round((solved/topic.count)*100);
+    const status = solved===0?'not-started':solved===topic.count?'completed':'in-progress';
+    const statusText = status==='not-started'?'Not Started':status==='completed'?'Completed':'In Progress';
+    const card = document.createElement('div');
+    card.className = 'topic-card fade-in';
+    card.style.setProperty('--topic-color', topic.color);
+    card.innerHTML = `
+      <div class="topic-card-img">
+        <div class="topic-card-img-bg" style="background:linear-gradient(135deg,${topic.color}22,${topic.color}44)">${topic.emoji}</div>
+      </div>
+      <div class="topic-card-body">
+        <div class="topic-card-top">
+          <div class="topic-card-name">${topic.name}</div>
+          <div class="topic-card-count">${topic.count} Q</div>
+        </div>
+        <div class="topic-card-desc">${topic.desc}</div>
+        <div class="topic-progress-bar"><div class="topic-progress-fill" style="width:${pct}%;background:linear-gradient(90deg,${topic.color},${topic.color}aa)"></div></div>
+        <div class="topic-card-footer">
+          <span class="topic-status status-${status}">${statusText} ${solved>0?'• '+solved+'/'+topic.count:''}</span>
+          <button class="topic-start-btn" style="background:linear-gradient(135deg,${topic.color},${topic.color}cc)" onclick="openTopic('${topic.id}')">Start Now →</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  observeFadeIns();
+}
+
+// ========================
+// OPEN TOPIC
+// ========================
+let currentTopicId = null;
+let currentDiffFilter = 'all';
+let currentSearchFilter = '';
+
+function openTopic(topicId) {
+  const topic = TOPICS.find(t=>t.id===topicId);
+  if(!topic) return;
+  currentTopicId = topicId;
+  currentDiffFilter = 'all';
+  currentSearchFilter = '';
+  state.currentTopic = topicId;
+  saveState();
+  document.getElementById('tp-emoji').textContent = topic.emoji;
+  document.getElementById('tp-title').textContent = topic.name;
+  document.getElementById('q-search').value = '';
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(b=>b.classList.remove('active'));
+  filterBtns[0].classList.add('active');
+  renderQuestions();
+  showPage('topic');
+}
+
+function renderQuestions() {
+  const topic = TOPICS.find(t=>t.id===currentTopicId);
+  if(!topic) return;
+  const solved = countSolved(topic.id);
+  const pct = Math.round((solved/topic.count)*100);
+  document.getElementById('tp-count').textContent = topic.count+' Questions';
+  document.getElementById('tp-solved-count').textContent = solved+' Solved';
+  document.getElementById('tp-pct').textContent = pct+'% Complete';
+  document.getElementById('tp-bar').style.width = pct+'%';
+
+  const list = document.getElementById('questions-list');
+  list.innerHTML = '';
+  topic.questions.forEach((qname, qi) => {
+    const diff = getDiff(qi);
+    if(currentDiffFilter!=='all' && currentDiffFilter!=='completed' && diff!==currentDiffFilter) return;
+    if(currentDiffFilter==='completed' && !state.solved[topic.id+'_'+qi]) return;
+    if(currentSearchFilter && !qname.toLowerCase().includes(currentSearchFilter.toLowerCase())) return;
+    const completed = !!state.solved[topic.id+'_'+qi];
+    const bookmarked = !!state.bookmarks[topic.id+'_'+qi];
+    const faved = !!state.favorites[topic.id+'_'+qi];
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-num">${qi+1}</div>
+      <div class="q-info">
+        <div class="q-name">${qname}</div>
+        <div class="q-tags">
+          <span class="q-diff diff-${diff.toLowerCase()}">${diff}</span>
+          <span style="font-size:11px;color:var(--text4)">${topic.name}</span>
+        </div>
+      </div>
+      <div class="q-actions">
+        <div class="q-bookmark ${bookmarked?'active':''}" onclick="event.stopPropagation();toggleBookmark('${topic.id}',${qi},this)" title="Bookmark">🔖</div>
+        <div class="q-fav ${faved?'active':''}" onclick="event.stopPropagation();toggleFav('${topic.id}',${qi},this)" title="Favorite">❤️</div>
+        <div class="q-check ${completed?'checked':''}" onclick="event.stopPropagation();toggleSolved('${topic.id}',${qi},this)" title="Mark complete">${completed?'✓':''}</div>
+      </div>
+    `;
+    card.addEventListener('click',()=>openQuestion(topic.id, qi));
+    list.appendChild(card);
+  });
+}
+
+function setDiffFilter(diff, btn) {
+  currentDiffFilter = diff;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuestions();
+}
+
+function filterQuestions(val) {
+  currentSearchFilter = val;
+  renderQuestions();
+}
+
+// ========================
+// QUESTION DETAIL
+// ========================
+function openQuestion(topicId, qi) {
+  const topic = TOPICS.find(t=>t.id===topicId);
+  if(!topic) return;
+  currentTopicId = topicId;
+  state.currentQuestionIdx = qi;
+  const qname = topic.questions[qi];
+  const diff = getDiff(qi);
+  const completed = !!state.solved[topicId+'_'+qi];
+  document.getElementById('qd-num').textContent = 'Q#'+(qi+1);
+  document.getElementById('qd-title').textContent = qname;
+  document.getElementById('qd-diff').className = 'q-diff diff-'+diff.toLowerCase();
+  document.getElementById('qd-diff').textContent = diff;
+  document.getElementById('qd-topic-tag').textContent = topic.name;
+  document.getElementById('qd-complete-btn').textContent = completed ? '✓ Completed' : 'Mark as Completed ✓';
+  document.getElementById('qd-complete-btn').style.background = completed ? 'linear-gradient(135deg,#6b7280,#4b5563)' : 'linear-gradient(135deg,var(--success),#059669)';
+
+  // Generate question content
+  const content = generateQContent(qname, diff, topic.name);
+  document.getElementById('qd-problem').innerHTML = content.problem;
+  document.getElementById('qd-example').textContent = content.example;
+  document.getElementById('qd-explanation').innerHTML = '<strong>Explanation:</strong> '+content.explanation;
+  document.getElementById('qd-brute').innerHTML = content.brute;
+  document.getElementById('qd-optimized').innerHTML = content.optimized;
+  document.getElementById('qd-time').textContent = content.time;
+  document.getElementById('qd-space').textContent = content.space;
+  document.getElementById('qd-visual').textContent = content.visual;
+  document.getElementById('qd-gfg-content').innerHTML = content.gfg;
+  document.getElementById('code-java-content').textContent = content.codes.java;
+  document.getElementById('code-cpp-content').textContent = content.codes.cpp;
+  document.getElementById('code-python-content').textContent = content.codes.python;
+  document.getElementById('code-c-content').textContent = content.codes.c;
+
+  // Reset code tabs
+  document.querySelectorAll('.code-tab').forEach((t,i)=>{t.classList.toggle('active',i===0)});
+  document.querySelectorAll('.code-block').forEach((b,i)=>{b.classList.toggle('active',i===0)});
+
+  // Recently viewed
+  addRecentlyViewed(topicId, qi, qname);
+  showPage('question');
+}
+
+function generateQContent(qname, diff, topicName) {
+  return {
+    problem: `<p>Given the problem "<strong>${qname}</strong>" from the ${topicName} section, you need to implement an efficient solution that handles all edge cases.</p><p style="margin-top:0.75rem;color:var(--text3)">This is a <strong style="color:var(--${diff.toLowerCase()==='easy'?'success':diff.toLowerCase()==='medium'?'warning':'danger'})">${diff}</strong> difficulty problem commonly asked in top product-based company interviews including Google, Amazon, Microsoft, and Flipkart.</p>`,
+    example: `Input: arr = [1, 3, 2, 5, 4], n = 5\nOutput: [5, 4, 3, 2, 1]\nExpected: Valid and optimal`,
+    explanation: `We iterate through the data structure applying the core algorithm logic, tracking the required state as we go to achieve the optimal result in the minimum number of operations.`,
+    brute: `<p>The brute force approach uses nested loops to check all possible combinations:</p><ul style="margin-top:0.5rem;padding-left:1.25rem;color:var(--text3);font-size:13px"><li>Iterate through all elements</li><li>For each element, check all other elements</li><li>Compare and update result accordingly</li><li>Return the final answer</li></ul><p style="margin-top:0.75rem;color:var(--danger);font-size:13px">⚠️ This approach has O(n²) or worse time complexity — not ideal for large inputs.</p>`,
+    optimized: `<p>The optimized approach uses a single pass with clever bookkeeping:</p><ul style="margin-top:0.5rem;padding-left:1.25rem;color:var(--text3);font-size:13px"><li>Use a hash map / two pointers / divide and conquer (topic-specific)</li><li>Process each element exactly once</li><li>Maintain auxiliary state in O(1) or O(log n) space</li><li>Return the optimal answer</li></ul><p style="margin-top:0.75rem;color:var(--success);font-size:13px">✅ This reduces time complexity significantly.</p>`,
+    time: diff==='Easy'?'O(n)':diff==='Medium'?'O(n log n)':'O(n²)',
+    space: diff==='Easy'?'O(1)':diff==='Medium'?'O(n)':'O(log n)',
+    visual: `Array: [1, 3, 2, 5, 4]\n         ↓  ↓  ↓  ↓  ↓\nStep 1:  [1, 3, 2, 5, 4]  → Check element 0\nStep 2:  [1, 3, 2, 5, 4]  → Compare with next\nStep 3:  [1, 3, 2, 4, 5]  → Swap if needed\nResult:  [1, 2, 3, 4, 5]  ✓ Sorted!`,
+    gfg: `<p><strong>Algorithm Steps:</strong></p><ol style="padding-left:1.25rem;font-size:13px;color:var(--text3);line-height:2"><li>Initialize required data structures</li><li>Process input with the core algorithm</li><li>Handle edge cases (empty input, single element)</li><li>Return the computed result</li></ol>`,
+    codes: {
+      java: `// Java Solution - ${qname}\nimport java.util.*;\n\npublic class Solution {\n    public static int[] solve(int[] arr, int n) {\n        // Your solution here\n        int left = 0, right = n - 1;\n        \n        while (left < right) {\n            // Core logic\n            int temp = arr[left];\n            arr[left] = arr[right];\n            arr[right] = temp;\n            left++;\n            right--;\n        }\n        \n        return arr;\n    }\n    \n    public static void main(String[] args) {\n        int[] arr = {1, 3, 2, 5, 4};\n        int[] result = solve(arr, arr.length);\n        System.out.println(Arrays.toString(result));\n    }\n}`,
+      cpp: `// C++ Solution - ${qname}\n#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> solve(vector<int>& arr, int n) {\n    int left = 0, right = n - 1;\n    \n    while (left < right) {\n        // Core logic\n        swap(arr[left], arr[right]);\n        left++;\n        right--;\n    }\n    \n    return arr;\n}\n\nint main() {\n    vector<int> arr = {1, 3, 2, 5, 4};\n    vector<int> result = solve(arr, arr.size());\n    \n    for (int x : result) cout << x << " ";\n    return 0;\n}`,
+      python: `# Python Solution - ${qname}\nfrom typing import List\n\ndef solve(arr: List[int], n: int) -> List[int]:\n    left, right = 0, n - 1\n    \n    while left < right:\n        # Core logic\n        arr[left], arr[right] = arr[right], arr[left]\n        left += 1\n        right -= 1\n    \n    return arr\n\nif __name__ == "__main__":\n    arr = [1, 3, 2, 5, 4]\n    result = solve(arr, len(arr))\n    print(result)`,
+      c: `// C Solution - ${qname}\n#include <stdio.h>\n\nvoid solve(int arr[], int n) {\n    int left = 0, right = n - 1;\n    \n    while (left < right) {\n        // Core logic\n        int temp = arr[left];\n        arr[left] = arr[right];\n        arr[right] = temp;\n        left++;\n        right--;\n    }\n}\n\nint main() {\n    int arr[] = {1, 3, 2, 5, 4};\n    int n = 5;\n    solve(arr, n);\n    \n    for (int i = 0; i < n; i++)\n        printf("%d ", arr[i]);\n    return 0;\n}`
+    }
+  };
+}
+
+function goBackToTopic() {
+  if(currentTopicId) {
+    openTopic(currentTopicId);
+  } else {
+    showPage('main');
+  }
+}
+
+function navigateQuestion(dir) {
+  const topic = TOPICS.find(t=>t.id===currentTopicId);
+  if(!topic) return;
+  let newIdx = state.currentQuestionIdx + dir;
+  if(newIdx < 0) newIdx = 0;
+  if(newIdx >= topic.questions.length) newIdx = topic.questions.length - 1;
+  openQuestion(currentTopicId, newIdx);
+}
+
+function toggleComplete() {
+  const key = currentTopicId+'_'+state.currentQuestionIdx;
+  state.solved[key] = !state.solved[key];
+  saveState();
+  const btn = document.getElementById('qd-complete-btn');
+  if(state.solved[key]) {
+    btn.textContent = '✓ Completed';
+    btn.style.background = 'linear-gradient(135deg,#6b7280,#4b5563)';
+    launchConfetti();
+  } else {
+    btn.textContent = 'Mark as Completed ✓';
+    btn.style.background = 'linear-gradient(135deg,var(--success),#059669)';
+  }
+  updateProgress();
+}
+
+function switchCodeTab(lang, btn) {
+  document.querySelectorAll('.code-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.code-block').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('code-'+lang).classList.add('active');
+}
+
+function copyCode() {
+  const activeBlock = document.querySelector('.code-block.active pre');
+  if(activeBlock) {
+    navigator.clipboard.writeText(activeBlock.textContent).then(()=>alert('Code copied! 📋')).catch(()=>{});
+  }
+}
+
+function showGFGForQuestion() { showPage('gfg'); }
+
+// ========================
+// PROGRESS
+// ========================
+function countSolved(topicId) {
+  const topic = TOPICS.find(t=>t.id===topicId);
+  if(!topic) return 0;
+  return topic.questions.filter((_,i)=>state.solved[topicId+'_'+i]).length;
+}
+
+function updateProgress() {
+  const totalSolved = TOPICS.reduce((sum,t)=>sum+countSolved(t.id),0);
+  const total = 448;
+  const pct = Math.round((totalSolved/total)*100);
+  document.getElementById('prog-solved').textContent = totalSolved;
+  document.getElementById('hero-solved').textContent = totalSolved;
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('prog-bar').style.width = Math.max(0,pct)+'%';
+  const currentTopic = TOPICS.find(t=>countSolved(t.id)>0 && countSolved(t.id)<t.count);
+  document.getElementById('prog-topic').innerHTML = 'Topic: <strong>'+(currentTopic?currentTopic.name:'—')+'</strong>';
+
+  // Mini tags
+  const tags = document.getElementById('prog-tags');
+  tags.innerHTML = TOPICS.map(t=>{
+    const s=countSolved(t.id);
+    const done = s===t.count;
+    return `<span class="mini-tag ${done?'done':''}">${t.emoji} ${t.name} ${s>0?s+'/'+t.count:''}</span>`;
+  }).join('');
+}
+
+function renderProgressPage() {
+  const dash = document.getElementById('progress-dashboard');
+  const totalSolved = TOPICS.reduce((s,t)=>s+countSolved(t.id),0);
+  const pct = Math.round((totalSolved/448)*100);
+  dash.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center">
+        <div style="font-family:var(--display);font-size:2rem;font-weight:800;color:var(--primary)">${totalSolved}</div>
+        <div style="font-size:12px;color:var(--text4);margin-top:4px">Total Solved</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center">
+        <div style="font-family:var(--display);font-size:2rem;font-weight:800;color:var(--accent)">${pct}%</div>
+        <div style="font-size:12px;color:var(--text4);margin-top:4px">Progress</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center">
+        <div style="font-family:var(--display);font-size:2rem;font-weight:800;color:var(--success)">${TOPICS.filter(t=>countSolved(t.id)===t.count).length}</div>
+        <div style="font-size:12px;color:var(--text4);margin-top:4px">Topics Done</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center">
+        <div style="font-family:var(--display);font-size:2rem;font-weight:800;color:var(--warning)">${448-totalSolved}</div>
+        <div style="font-size:12px;color:var(--text4);margin-top:4px">Remaining</div>
+      </div>
+    </div>
+    <h3 style="font-family:var(--display);font-weight:700;margin-bottom:1rem">Topic-wise Breakdown</h3>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${TOPICS.map(t=>{
+        const s=countSolved(t.id);
+        const p=Math.round((s/t.count)*100);
+        return `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:8px"><span>${t.emoji}</span><span style="font-weight:600;font-size:14px">${t.name}</span></div>
+            <span style="font-size:13px;color:var(--text4)">${s} / ${t.count}</span>
+          </div>
+          <div style="height:6px;background:var(--bg3);border-radius:4px;overflow:hidden">
+            <div style="height:100%;background:linear-gradient(90deg,${t.color},${t.color}aa);border-radius:4px;width:${p}%;transition:width 0.8s"></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+// ========================
+// ACTIONS
+// ========================
+function toggleSolved(topicId, qi, el) {
+  const key = topicId+'_'+qi;
+  state.solved[key] = !state.solved[key];
+  saveState();
+  el.classList.toggle('checked', !!state.solved[key]);
+  el.textContent = state.solved[key]?'✓':'';
+  updateProgress();
+  renderTopics();
+  if(state.solved[key]) launchConfetti();
+}
+
+function toggleBookmark(topicId, qi, el) {
+  const key = topicId+'_'+qi;
+  state.bookmarks[key] = !state.bookmarks[key];
+  saveState();
+  el.classList.toggle('active', !!state.bookmarks[key]);
+}
+
+function toggleFav(topicId, qi, el) {
+  const key = topicId+'_'+qi;
+  state.favorites[key] = !state.favorites[key];
+  saveState();
+  el.classList.toggle('active', !!state.favorites[key]);
+}
+
+// ========================
+// RECENTLY VIEWED
+// ========================
+function addRecentlyViewed(topicId, qi, qname) {
+  const item = {topicId, qi, name: qname};
+  state.recentlyViewed = state.recentlyViewed.filter(r=>!(r.topicId===topicId&&r.qi===qi));
+  state.recentlyViewed.unshift(item);
+  if(state.recentlyViewed.length > 8) state.recentlyViewed = state.recentlyViewed.slice(0,8);
+  saveState();
+  renderRecentlyViewed();
+}
+
+function renderRecentlyViewed() {
+  if(state.recentlyViewed.length === 0) return;
+  document.getElementById('recent-section').style.display = 'block';
+  const list = document.getElementById('recent-list');
+  list.innerHTML = state.recentlyViewed.map(r=>`<div class="recent-item" onclick="openQuestion('${r.topicId}',${r.qi})">${r.name}</div>`).join('');
+}
+
+// ========================
+// CONFETTI
+// ========================
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  const colors = ['#4f46e5','#06b6d4','#10b981','#f59e0b','#ec4899','#8b5cf6'];
+  for(let i=0;i<60;i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    container.appendChild(piece);
+    setTimeout(()=>piece.remove(), 4000);
+  }
+}
+
+// ========================
+// QUOTES CAROUSEL
+// ========================
+let quoteIdx = 0;
+function initQuotes() {
+  const dots = document.getElementById('quote-dots');
+  dots.innerHTML = QUOTES.map((_,i)=>`<div class="q-dot ${i===0?'active':''}" onclick="setQuote(${i})"></div>`).join('');
+  setQuote(0);
+  setInterval(()=>setQuote((quoteIdx+1)%QUOTES.length), 5000);
+}
+function setQuote(i) {
+  quoteIdx = i;
+  document.getElementById('quote-text').textContent = QUOTES[i].text;
+  document.getElementById('quote-author').textContent = QUOTES[i].author;
+  document.querySelectorAll('.q-dot').forEach((d,j)=>d.classList.toggle('active',j===i));
+}
+
+// ========================
+// THEME
+// ========================
+function toggleTheme() {
+  state.theme = state.theme==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  saveState();
+  const icon = document.getElementById('theme-icon');
+  if(state.theme==='dark') {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  } else {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  }
+}
+
+// ========================
+// SEARCH
+// ========================
+function globalSearch(val) {
+  if(!val.trim()) return;
+  const results = [];
+  TOPICS.forEach(t=>t.questions.forEach((q,i)=>{
+    if(q.toLowerCase().includes(val.toLowerCase())) results.push({topicId:t.id,qi:i,name:q,topicName:t.name});
+  }));
+  if(results.length>0) openQuestion(results[0].topicId, results[0].qi);
+}
+
+// ========================
+// GFG PAGE
+// ========================
+function renderGFGPage() {
+  const list = document.getElementById('gfg-list');
+  list.innerHTML = TOPICS.map(t=>`
+    <div class="gfg-card">
+      <h3 style="font-family:var(--display);font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:8px">${t.emoji} ${t.name} <span style="font-size:12px;color:var(--text4);font-weight:400">${t.count} problems</span></h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
+        ${t.questions.slice(0,6).map((q,i)=>`
+          <div style="background:var(--bg3);border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer;transition:all 0.2s;border:1px solid var(--border)" onmouseover="this.style.borderColor='${t.color}'" onmouseout="this.style.borderColor='var(--border)'" onclick="openQuestion('${t.id}',${i})">
+            <span class="q-diff diff-${getDiff(i).toLowerCase()}" style="margin-right:6px">${getDiff(i)}</span>${q.length>35?q.substring(0,35)+'…':q}
+          </div>
+        `).join('')}
+        ${t.questions.length>6?`<div style="background:var(--bg3);border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer;color:var(--primary);font-weight:600;display:flex;align-items:center;justify-content:center" onclick="openTopic('${t.id}')">+${t.questions.length-6} more →</div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ========================
+// FADE IN OBSERVER
+// ========================
+function observeFadeIns() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible')});
+  }, {threshold:0.1});
+  document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+}
+
+// ========================
+// MOBILE MENU (simple)
+// ========================
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if(links.style.display==='flex'){links.style.display='none';}
+  else{links.style.display='flex';links.style.flexDirection='column';links.style.position='absolute';links.style.top='68px';links.style.left='0';links.style.right='0';links.style.background='var(--bg2)';links.style.padding='1rem';links.style.borderBottom='1px solid var(--border)';links.style.zIndex='999';}
+}
+
+// ========================
+// INIT
+// ========================
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  if(state.theme==='dark') {
+    document.documentElement.setAttribute('data-theme','dark');
+    const icon = document.getElementById('theme-icon');
+    if(icon) icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+  renderTopics();
+  updateProgress();
+  initQuotes();
+  renderRecentlyViewed();
+  observeFadeIns();
+  setTimeout(initThree, 100);
+
+  // Animate hero number
+  let n=0;
+  const total = TOPICS.reduce((s,t)=>s+countSolved(t.id),0);
+  const interval = setInterval(()=>{
+    n++;
+    document.getElementById('hero-solved').textContent=n;
+    if(n>=total||n>100) clearInterval(interval);
+  },30);
+});
+
+// Scroll navbar shadow
+window.addEventListener('scroll', ()=>{
+  document.getElementById('navbar').style.boxShadow = window.scrollY>10?'0 4px 30px rgba(79,70,229,0.1)':'none';
+});
+</script>
+</body>
+</html>
